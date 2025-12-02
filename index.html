@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Progress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Countdown Overlay -->
+    <div id="countdownOverlay" class="countdown-overlay hidden">
+        <div class="countdown-number">3</div>
+    </div>
+
+    <nav class="top-bar">
+        <div class="date-container" id="date">--</div>
+        <div class="clock-container" id="clock">00:00:00</div>
+        <div class="weather-container" id="weather">
+            <button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <span id="weatherIcon"></span>
+            <span id="weatherTemp">--°</span>
+        </div>
+    </nav>
+
+    <div class="dashboard-grid">
+        <!-- Left Column: Task Management -->
+        <div class="main-column">
+            <header>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </header>
+
+            <main class="card">
+                <!-- Focus Mode: Shows the current active task -->
+                <div class="focus-area" id="focusArea">
+                    <span class="label">Current Focus</span>
+
+                    <!-- Start Session View -->
+                    <div id="startSessionContainer" class="start-session-container">
+                        <h2>Ready to Focus?</h2>
+                        <button id="startSessionBtn" class="primary-btn pulse-btn">Start Session 🚀</button>
+                    </div>
+
+                    <!-- Active Task View (Hidden initially) -->
+                    <div id="activeTaskContainer" class="active-task-container hidden">
+                        <h2 id="activeTaskName">No Active Task</h2>
+                        <div class="task-row">
+                            <span class="task-timer" id="taskTimer">00:00</span>
+                            <button id="completeBtn" class="primary-btn">Complete Task</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue Mode: List of upcoming tasks -->
+                <div class="queue-area">
+                    <div class="queue-header">
+                        <h3>Up Next</h3>
+                        <button id="clearAllBtn" class="text-btn">Clear All</button>
+                    </div>
+                    <ul id="taskQueue" class="task-list">
+                        <!-- Tasks will be injected here -->
+                    </ul>
+                    <div class="add-task-container">
+                        <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off">
+                        <button id="addTaskBtn" class="icon-btn">+</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Right Column: Insights -->
+        <div class="insights-column">
+            <div class="card insights-card">
+                <div class="insights-header">
+                    <h3>Productivity Insights</h3>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-label">Avg Pace</div>
+                        <div class="stat-value" id="avgPace">-- m</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Total Focus</div>
+                        <div class="stat-value" id="totalFocus">0 m</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-label">Task Duration</div>
+                    <div class="chart-bars" id="durationChart">
+                        <!-- Bars injected here -->
+                        <div class="empty-chart-msg">Complete tasks to see insights</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

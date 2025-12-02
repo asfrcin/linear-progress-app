@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Geo</title>
+</head>
+
+<body>
+    <h1>Debug Geo</h1>
+    <div id="log"></div>
+    <script>
+        const logEl = document.getElementById('log');
+        function log(msg) {
+            logEl.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+
+        log('Starting Geolocation...');
+
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(async (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+                log(`Got Coords: ${lat}, ${lon}`);
+
+                try {
+                    const url = `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=1&language=en&format=json`;
+                    log(`Fetching: ${url}`);
+
+                    const res = await fetch(url);
+                    log(`Response Status: ${res.status}`);
+
+                    const data = await res.json();
+                    log(`Data: ${JSON.stringify(data)}`);
+
+                    if (data.results && data.results.length > 0) {
+                        log(`City: ${data.results[0].name}`);
+                    } else {
+                        log('No results found');
+                    }
+                } catch (e) {
+                    log(`Error: ${e.message}`);
+                }
+
+            }, (error) => {
+                log(`Geo Error: ${error.code} - ${error.message}`);
+            }, {
+                timeout: 10000,
+                enableHighAccuracy: true
+            });
+        } else {
+            log('Geolocation not supported');
+        }
+    </script>
+</body>
+
+</html>
